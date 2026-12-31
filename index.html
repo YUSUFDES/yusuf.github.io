@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yusuf Musa | Web Designer &amp; Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/00d7db4333.js" crossorigin="anonymous"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #080808;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            padding: 10px 10%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* ---------------- Header & Navigation ---------------- */
+        #header {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-bottom: 60px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 15px 0;
+        }
+
+        #name {
+            font-weight: 700;
+            font-size: 32px;
+            letter-spacing: 1px;
+        }
+
+        #name span {
+            color: #ff004f;
+        }
+
+        nav ul li {
+            display: inline-block;
+            list-style: none;
+            margin: 10px 18px;
+        }
+
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 17px;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: "";
+            width: 0;
+            height: 3px;
+            background: #ff004f;
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            transition: width 0.4s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav .fa-solid {
+            display: none;
+            cursor: pointer;
+        }
+
+        .header-text {
+            margin-top: 14%;
+            font-size: 24px;
+        }
+
+        .header-text p {
+            color: #ababab;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .header-text h1 {
+            font-size: 56px;
+            line-height: 1.2;
+        }
+
+        .header-text h1 span {
+            color: #ff004f;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 32px;
+            border: 1px solid #ff004f;
+            border-radius: 6px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background 0.4s ease;
+        }
+
+        .hero-btn:hover {
+            background: #ff004f;
+        }
+
+        /* ---------------- About Section ---------------- */
+        #about {
+            padding: 80px 0;
+            color: #ababab;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .about-col-1 {
+            flex-basis: 35%;
+        }
+
+        .about-col-1 img {
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+            border-radius: 15px;
+            display: block;
+            background: #1a1a1a;
+        }
+
+        .about-col-2 {
+            flex-basis: 60%;
+        }
+
+        .subtitle {
+            font-size: 46px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        .about-bio {
+            font-size: 15px;
+            color: #cccccc;
+            margin-bottom: 20px;
+        }
+
+        .tab-titles {
+            display: flex;
+            margin: 20px 0 30px;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-links {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .tab-links::after {
+            content: "";
+            width: 0;
+            height: 3px;
+            background: #ff004f;
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            transition: width 0.4s ease;
+        }
+
+        .tab-links.active-link::after {
+            width: 60%;
+        }
+
+        .tab-contents {
+            display: none;
+        }
+
+        .tab-contents.active-tab {
+            display: block;
+        }
+
+        .tab-contents ul li {
+            list-style: none;
+            margin: 14px 0;
+            font-size: 15px;
+            color: #cccccc;
+        }
+
+        .tab-contents ul li span {
+            color: #ff004f;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Skill Progress Bars */
+        .skill-bar {
+            margin: 12px 0;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .bar-bg {
+            width: 100%;
+            height: 7px;
+            background: #262626;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: #ff004f;
+            border-radius: 5px;
+        }
+
+        /* ---------------- Services Section ---------------- */
+        #services {
+            padding: 60px 0;
+        }
+
+        .services-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-gap: 35px;
+            margin-top: 40px;
+        }
+
+        .services-list div {
+            background: #262626;
+            padding: 36px;
+            font-size: 14px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: background 0.4s ease, transform 0.4s ease;
+        }
+
+        .services-list div i {
+            font-size: 42px;
+            margin-bottom: 24px;
+            color: #ff004f;
+            transition: color 0.4s ease;
+        }
+
+        .services-list div h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .services-list div p {
+            color: #d0d0d0;
+            margin-bottom: 20px;
+        }
+
+        .services-list div a {
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .services-list div:hover {
+            background: #ff004f;
+            transform: translateY(-8px);
+        }
+
+        .services-list div:hover i {
+            color: #ffffff;
+        }
+
+        /* ---------------- Portfolio Section ---------------- */
+        #portfolio {
+            padding: 60px 0;
+        }
+
+        .work-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-gap: 35px;
+            margin-top: 40px;
+        }
+
+        .work {
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            background: #1a1a1a;
+        }
+
+        .work img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .layer {
+            width: 100%;
+            height: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), #ff004f);
+            border-radius: 12px;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0 30px;
+            text-align: center;
+            transition: height 0.5s ease;
+        }
+
+        .layer h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .layer p {
+            font-size: 14px;
+            color: #f5f5f5;
+        }
+
+        .layer a {
+            margin-top: 20px;
+            color: #ff004f;
+            text-decoration: none;
+            font-size: 18px;
+            line-height: 50px;
+            background: #ffffff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            text-align: center;
+        }
+
+        .work:hover img {
+            transform: scale(1.08);
+        }
+
+        .work:hover .layer {
+            height: 100%;
+        }
+
+        .btn {
+            display: block;
+            margin: 45px auto 0;
+            width: fit-content;
+            border: 1px solid #ff004f;
+            padding: 13px 45px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 15px;
+            transition: background 0.4s ease;
+        }
+
+        .btn:hover {
+            background: #ff004f;
+        }
+
+        /* ---------------- Contact Section ---------------- */
+        #contact {
+            padding: 60px 0 40px;
+        }
+
+        .contact-left {
+            flex-basis: 35%;
+        }
+
+        .contact-right {
+            flex-basis: 60%;
+        }
+
+        .contact-left p {
+            margin-top: 22px;
+            font-size: 15px;
+            color: #cccccc;
+        }
+
+        .contact-left p a {
+            color: #cccccc;
+            text-decoration: none;
+        }
+
+        .contact-left p a:hover {
+            color: #ffffff;
+        }
+
+        .contact-left p i {
+            color: #ff004f;
+            margin-right: 12px;
+            font-size: 20px;
+        }
+
+        .social-icons {
+            margin-top: 28px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+            font-size: 24px;
+            margin-right: 18px;
+            color: #ababab;
+            display: inline-block;
+            transition: color 0.4s ease, transform 0.4s ease;
+        }
+
+        .social-icons a:hover {
+            color: #ff004f;
+            transform: translateY(-4px);
+        }
+
+        .contact-right form {
+            width: 100%;
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            border: 0;
+            outline: none;
+            background: #262626;
+            padding: 15px;
+            margin: 10px 0;
+            color: #ffffff;
+            font-size: 16px;
+            border-radius: 6px;
+        }
+
+        form input:focus,
+        form textarea:focus {
+            box-shadow: 0 0 0 2px #ff004f;
+        }
+
+        .btn2 {
+            display: inline-block;
+            background: #ff004f;
+            color: #ffffff;
+            padding: 13px 45px;
+            font-size: 16px;
+            margin-top: 12px;
+            border: 1px solid #ff004f;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn2:hover {
+            background: #d90044;
+        }
+
+        .btn2:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #msg {
+            color: #61b752;
+            margin-top: 12px;
+            display: block;
+            font-size: 14px;
+            min-height: 20px;
+        }
+
+        /* ---------------- Footer ---------------- */
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 25px 10%;
+            background: #141414;
+            font-size: 14px;
+            color: #ababab;
+            margin-top: 40px;
+        }
+
+        footer span {
+            color: #ff004f;
+        }
+
+        /* ---------------- Responsive Styles ---------------- */
+        @media only screen and (max-width: 768px) {
+            nav .fa-solid {
+                display: block;
+                font-size: 24px;
+            }
+
+            nav ul {
+                background: #ff004f;
+                position: fixed;
+                top: 0;
+                right: -220px;
+                width: 220px;
+                height: 100vh;
+                padding-top: 60px;
+                z-index: 100;
+                transition: right 0.4s ease;
+            }
+
+            nav ul li {
+                display: block;
+                margin: 24px;
+            }
+
+            nav ul li a::after {
+                background: #ffffff;
+            }
+
+            nav ul .fa-solid {
+                position: absolute;
+                top: 22px;
+                left: 24px;
+            }
+
+            .header-text {
+                margin-top: 25%;
+            }
+
+            .header-text h1 {
+                font-size: 36px;
+            }
+
+            .subtitle {
+                font-size: 34px;
+            }
+
+            .about-col-1,
+            .about-col-2,
+            .contact-left,
+            .contact-right {
+                flex-basis: 100%;
+            }
+
+            .about-col-1 img {
+                height: 320px;
+            }
+
+            .tab-titles {
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Hero -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <p id="name">YUSUF<span>.</span></p>
+                <ul id="sidemenu">
+                    <li><a href="#header" onclick="closemenu()">Home</a></li>
+                    <li><a href="#about" onclick="closemenu()">About</a></li>
+                    <li><a href="#services" onclick="closemenu()">Services</a></li>
+                    <li><a href="#portfolio" onclick="closemenu()">Portfolio</a></li>
+                    <li><a href="#contact" onclick="closemenu()">Contact</a></li>
+                    <i class="fa-solid fa-xmark" onclick="closemenu()" aria-label="Close menu"></i>
+                </ul>
+                <i class="fa-solid fa-bars" onclick="openmenu()" aria-label="Open menu"></i>
+            </nav>
+
+            <div class="header-text">
+                <p>Web Designer &amp; Developer (PHP / MySQL)</p>
+                <h1>Hi, I'm <span>Yusuf</span><br>Musa from Nigeria</h1>
+                <a href="#portfolio" class="hero-btn">View My Work</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="row">
+                <div class="about-col-1">
+                    <img src="./photo_2026-12-31_01-16-05.jpg" alt="Yusuf Musa workspace preview">
+                </div>
+                <div class="about-col-2">
+                    <h1 class="subtitle">About Me</h1>
+                    <p class="about-bio">
+                        I am a web designer and developer from Nigeria focused on creating clean, responsive websites using HTML, CSS, JavaScript, PHP, and MySQL. I enjoy turning business ideas into real websites—including building the <strong>Outliers</strong> laundry website and a brand website for <strong>Venux</strong>—alongside developing foundational app solutions.
+                    </p>
+
+                    <div class="tab-titles">
+                        <p class="tab-links active-link" onclick="opentab(event, 'skills')">Skills</p>
+                        <p class="tab-links" onclick="opentab(event, 'experience')">Experience</p>
+                        <p class="tab-links" onclick="opentab(event, 'education')">Education</p>
+                    </div>
+
+                    <div class="tab-contents active-tab" id="skills">
+                        <div class="skill-bar">
+                            <div class="skill-info"><span>HTML5</span><span>95%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 95%;"></div></div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-info"><span>CSS3 (Responsive Design)</span><span>80%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 80%;"></div></div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-info"><span>PHP</span><span>75%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 75%;"></div></div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-info"><span>MySQL</span><span>70%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 70%;"></div></div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-info"><span>JavaScript</span><span>60%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 60%;"></div></div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-info"><span>App Development</span><span>55%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 55%;"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="tab-contents" id="experience">
+                        <ul>
+                            <li><span>Outliers Laundry Website</span><br>Designed and built a responsive laundry service website for Outliers with clean service presentation and user-friendly navigation.</li>
+                            <li><span>Venux Brand Website</span><br>Designed and built a clean, responsive website tailored to showcase the Venux brand online.</li>
+                            <li><span>Web &amp; App Development Projects</span><br>Built interactive web layouts, dynamic PHP/MySQL features, and foundational mobile/desktop app interfaces.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-contents" id="education">
+                        <ul>
+                            <li><span>2021</span><br>Started Web Development — Learned HTML5 structure and semantics.</li>
+                            <li><span>2023</span><br>Expanded Full-Stack Foundations — Learned CSS3, JavaScript, PHP, and MySQL.</li>
+                            <li><span>Continuous Practice</span><br>Refining responsive web design, backend database integration, and app development skills.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h1 class="subtitle">My Services</h1>
+            <div class="services-list">
+                <div>
+                    <div>
+                        <i class="fa-solid fa-code"></i>
+                        <h2>Web Design</h2>
+                        <p>Designing clean, responsive websites tailored to showcase brands, service businesses, and personal portfolios across all screen sizes.</p>
+                    </div>
+                    <a href="#contact">Get in touch &rarr;</a>
+                </div>
+
+                <div>
+                    <div>
+                        <i class="fa-solid fa-database"></i>
+                        <h2>Web Development</h2>
+                        <p>Building functional web pages with interactive JavaScript features, contact forms, and PHP/MySQL database integration.</p>
+                    </div>
+                    <a href="#contact">Get in touch &rarr;</a>
+                </div>
+
+                <div>
+                    <div>
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <h2>App Dev &amp; Visuals</h2>
+                        <p>Creating functional app prototypes and interfaces alongside custom AI-assisted design photography for digital brands.</p>
+                    </div>
+                    <a href="#contact">Get in touch &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <div class="container">
+            <h1 class="subtitle">My Work</h1>
+            <div class="work-list">
+                <div class="work">
+                    <img src="./outliers.jpg" alt="Outliers Laundry Website screenshot">
+                    <div class="layer">
+                        <h3>Outliers Laundry Website</h3>
+                        <p>A dedicated laundry service website built for Outliers to present services, pricing, and easy customer inquiries online.</p>
+                        <a href="#contact" aria-label="Inquire about Outliers Laundry Website"><i class="fa-solid fa-up-right-from-square"></i></a>
+                    </div>
+                </div>
+
+                <div class="work">
+                    <img src="./vernux.jpg" alt="Venux Brand Website screenshot">
+                    <div class="layer">
+                        <h3>Venux Brand Website</h3>
+                        <p>A responsive brand website designed and built for Venux with clean layout structure and modern styling.</p>
+                        <a href="#contact" aria-label="Inquire about Venux Brand Website"><i class="fa-solid fa-up-right-from-square"></i></a>
+                    </div>
+                </div>
+
+                </div>
+            </div>
+            <a href="#contact" class="btn">Work With Me</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="contact-left">
+                    <h1 class="subtitle">Contact Me</h1>
+                    <p><i class="fas fa-paper-plane"></i><a href="mailto:atandaabikanaa@gmail.com">atandaabikanaa@gmail.com</a></p>
+                    <p><i class="fa-solid fa-phone"></i><a href="tel:09130027165">09130027165</a> / <a href="tel:07051673376">07051673376</a></p>
+
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" aria-label="Twitter / X"><i class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-right">
+                    <form name="submit-to-google-sheet">
+                        <input type="text" name="Name" placeholder="Your Name" required>
+                        <input type="email" name="Email" placeholder="Your Email" required>
+                        <textarea name="Message" rows="6" placeholder="Your Message" required></textarea>
+                        <button type="submit" class="btn2" id="submit-btn">Send Message</button>
+                    </form>
+                    <span id="msg"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; <span id="year"></span> Yusuf Musa. Crafted with <span>HTML &amp; CSS</span>.</p>
+    </footer>
+
+    <script>
+        // Dynamic copyright year
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // About Me Tabs
+        const tablinks = document.getElementsByClassName("tab-links");
+        const tabcontents = document.getElementsByClassName("tab-contents");
+
+        function opentab(event, tabname) {
+            for (const tablink of tablinks) {
+                tablink.classList.remove("active-link");
+            }
+            for (const tabcontent of tabcontents) {
+                tabcontent.classList.remove("active-tab");
+            }
+            event.currentTarget.classList.add("active-link");
+            document.getElementById(tabname).classList.add("active-tab");
+        }
+
+        // Mobile Navigation Menu
+        const sidemenu = document.getElementById("sidemenu");
+
+        function openmenu() {
+            sidemenu.style.right = "0px";
+        }
+
+        function closemenu() {
+            sidemenu.style.right = "-220px";
+        }
+
+        // Contact Form Submission to Google Sheet
+        const scriptURL = "https://script.google.com/macros/s/AKfycbwJE1saJ9isd1qE-rpkf9BKDxOwKu6LTgmzauNJdULJ2JCq88DlkVjVotEMwlsXflGDuQ/exec";
+        const form = document.forms["submit-to-google-sheet"];
+        const msg = document.getElementById("msg");
+        const submitBtn = document.getElementById("submit-btn");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Sending...";
+            msg.style.color = "#ababab";
+            msg.textContent = "";
+
+            fetch(scriptURL, { method: "POST", body: new FormData(form) })
+                .then(response => {
+                    if (!response.ok) throw new Error("Network response was not ok");
+                    msg.style.color = "#61b752";
+                    msg.textContent = "Message sent successfully!";
+                    form.reset();
+                    setTimeout(() => {
+                        msg.textContent = "";
+                    }, 5000);
+                })
+                .catch(error => {
+                    console.error("Error!", error.message);
+                    msg.style.color = "#ff004f";
+                    msg.textContent = "Something went wrong. Please try again or email directly.";
+                })
+                .finally(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "Send Message";
+                });
+        });
+    </script>
+</body>
+</html>
